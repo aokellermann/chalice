@@ -73,6 +73,16 @@ The name of the API gateway stage.  This will also be the URL prefix for your
 API (``https://endpoint/prefix/your-api``).
 
 
+``api_gateway_timeout``
+~~~~~~~~~~~~~~~~~~~~~~~
+
+An integer representing the API Gateway integration timeout in milliseconds.
+This is the maximum time API Gateway will wait for the Lambda function to
+respond before timing out. The value must be between 50 and 29000 milliseconds.
+If not specified, AWS API Gateway uses its default timeout of 29000
+milliseconds (29 seconds).
+
+
 ``autogen_policy``
 ~~~~~~~~~~~~~~~~~~
 
