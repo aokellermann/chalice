@@ -256,6 +256,11 @@ class Config(object):
                                   varies_per_chalice_stage=True)
 
     @property
+    def api_gateway_timeout(self) -> int:
+        return self._chain_lookup('api_gateway_timeout',
+                                  varies_per_chalice_stage=True)
+
+    @property
     def iam_policy_file(self) -> str:
         return self._chain_lookup('iam_policy_file',
                                   varies_per_chalice_stage=True,

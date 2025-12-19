@@ -283,6 +283,7 @@ class RestAPI(ManagedModel):
     authorizers: List[LambdaFunction] = field(default_factory=list)
     domain_name: Opt[DomainName] = None
     vpce_ids: Opt[List[str]] = None
+    api_gateway_timeout: Opt[int] = None
 
     def dependencies(self) -> List[Model]:
         resources: List[Model] = []

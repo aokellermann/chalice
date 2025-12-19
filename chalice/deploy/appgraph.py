@@ -229,6 +229,7 @@ class ApplicationGraphBuilder(object):
             domain_name=custom_domain_name,
             xray=config.xray_enabled,
             vpce_ids=vpce_ids,
+            api_gateway_timeout=config.api_gateway_timeout,
         )
 
     def _get_default_private_api_policy(self, config: Config) -> StrMapAny:
