@@ -15,19 +15,19 @@ AWS Chalice is a Python microframework for writing serverless applications that 
 make test
 
 # Run unit tests only (fastest feedback loop)
-py.test tests/unit/
+uv run py.test tests/unit/
 
 # Run functional tests only
-py.test tests/functional/
+uv run py.test tests/functional/
 
 # Run a specific test file
-py.test tests/unit/test_app.py
+uv run py.test tests/unit/test_app.py
 
 # Run a specific test
-py.test tests/unit/test_app.py::TestChaliceClass::test_method_name
+uv run py.test tests/unit/test_app.py::TestChaliceClass::test_method_name
 
 # Skip slow tests
-py.test --skip-slow tests/unit/
+uv run py.test --skip-slow tests/unit/
 
 # Run with coverage
 make coverage
@@ -52,7 +52,7 @@ make doccheck        # sphinx + doc8
 
 ```bash
 # Install all dev/test dependencies
-make install-dev-deps
+uv sync
 ```
 
 ## Architecture
