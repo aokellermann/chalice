@@ -32,9 +32,11 @@ class SwaggerGenerator(object):
         # type: (str, Dict[str, Any]) -> None
         self._region = region
         self._deployed_resources = deployed_resources
+        self._rest_api = None  # type: Optional[RestAPI]
 
     def generate_swagger(self, app, rest_api=None):
         # type: (Chalice, Optional[RestAPI]) -> Dict[str, Any]
+        self._rest_api = rest_api
         api = copy.deepcopy(self._BASE_TEMPLATE)
         api['info']['title'] = app.app_name
         self._add_binary_types(api, app)
@@ -200,6 +202,8 @@ class SwaggerGenerator(object):
             'contentHandling': 'CONVERT_TO_TEXT',
             'type': 'aws_proxy',
         }
+        if self._rest_api and self._rest_api.api_gateway_timeout is not None:
+            apig_integ['timeoutInMillis'] = self._rest_api.api_gateway_timeout
         return apig_integ
 
     def _add_view_args(self, single_method, view_args):
